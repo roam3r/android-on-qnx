@@ -1,0 +1,44 @@
+# GNU grep for qnxuser
+[uid=1000 gid=1000]
+[type=dir] home/qnxuser/bin
+[type=dir] home/qnxuser/lib
+[type=dir] home/qnxuser/lib/dll
+[type=dir] home/root/bin
+[type=dir] home/root/lib
+[type=dir] home/root/lib/dll
+# [perms=755] home/qnxuser/bin/grep=bin/grep
+
+home/qnxuser/.profile = {
+export PATH=__IFS_PATH__:/data/home/qnxuser/bin:/system/bin
+export LD_LIBRARY_PATH=__IFS_PATH__:/data/home/qnxuser/lib:/system/lib:/system/lib/dll
+export FONTCONFIG_PATH=/system/etc/fontconfig
+export ALSA_CONFIG_PATH=/system/etc/alsa/alsa.conf
+}
+
+home/root/.profile = {
+export PATH=__IFS_PATH__:/data/home/root/bin:/system/bin
+export LD_LIBRARY_PATH=__IFS_PATH__:/data/home/root/lib:/system/lib:/system/lib/dll
+export FONTCONFIG_PATH=/system/etc/fontconfig
+export ALSA_CONFIG_PATH=/system/etc/alsa/alsa.conf
+}
+
+home/root/.vimrc = {
+source $VIMRUNTIME/defaults.vim
+set background=dark
+}
+
+home/qnxuser/.vimrc = {
+source $VIMRUNTIME/defaults.vim
+set background=dark
+}
+
+home/root/.curlrc = {
+cacert = /etc/ssl/certs/cacert.pem
+}
+
+home/qnxuser/.curlrc = {
+cacert = /etc/ssl/certs/cacert.pem
+}
+
+[type=dir] var/etc/system
+[type=dir] var/etc/system/config

@@ -1,0 +1,33 @@
+###################################################################################################
+# local/snippets/_system_files.custom.post_startup
+[type=file uid=0 gid=0 perms=0755] etc/startup/post_startup.sh={
+#!/bin/sh
+
+# Configure locations of PAM files.  Note, pamconf must end with a slash
+setconf pamlib /system/lib/dll/pam
+setconf pamconf /system/etc/pam/
+
+#include "output/inc/_post_start.inc"
+
+#if ! defined(OPT_IP_dhcp)
+pinger
+#else
+if [ ! -z "$\{IP_ADDR\}" ]; then
+    pinger
+fi
+#endif
+echo Process count:`pidin arg | wc -l`
+
+exit 0
+}
+
+[type=file uid=0 gid=0 perms=0777] etc/st_boot.sh = {
+#!/bin/bash
+while true
+do
+    clear
+    /system/bin/uname -a
+    /sbin/getty
+done
+}
+###################################################################################################

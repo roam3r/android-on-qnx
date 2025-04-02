@@ -1,0 +1,147 @@
+# st and fullscreen wm
+[type=file uid=0 gid=0 perms=0755] bin/st=bin/st
+[type=link uid=0 gid=0 perms=0755] lib/libfreetype.so.6=libfreetype.so.24
+[type=file uid=0 gid=0 perms=0755] bin/fullscreen-winmgr=usr/bin/fullscreen-winmgr
+
+[type=file uid=0 gid=0 perms=0755] bin/rpi_mbox=sbin/rpi_mbox
+[type=file uid=0 gid=0 perms=0755] bin/rpi_thermal=sbin/rpi_thermal
+
+# Demo launcher
+[type=file uid=0 gid=0 perms=0755] bin/demolauncher=bin/demolauncher
+[type=dir uid=0 gid=0 dperms=0755] etc/images
+[type=file uid=0 gid=0 perms=0444] etc/images/background_720p.png=opt/screenwm/images/background_720p.png
+[type=file uid=0 gid=0 perms=0444] etc/images/background_1080p.png=opt/screenwm/images/background_1080p.png
+[type=file uid=0 gid=0 perms=0444] etc/images/gles2-gears_large.png=opt/screenwm/images/gles2-gears_large.png
+[type=file uid=0 gid=0 perms=0444] etc/images/gles2-maze_large.png=opt/screenwm/images/gles2-maze_large.png
+[type=file uid=0 gid=0 perms=0444] etc/images/vkcube_large.png=opt/screenwm/images/vkcube_large.png
+[type=file uid=0 gid=0 perms=0444] etc/images/gpioctrl_large.png=opt/screenwm/images/gpioctrl_large.png
+[type=file uid=0 gid=0 perms=0444] etc/images/patrace_large.png=opt/screenwm/images/patrace_large.png
+[type=file uid=0 gid=0 perms=0444] etc/images/terminal_white_large.png=opt/screenwm/images/terminal_white_large.png
+[type=dir uid=0 gid=0 dperms=0755] etc/desktop_files
+[type=file uid=0 gid=0 perms=0644] etc/desktop_files/middle.desktop={
+[Desktop Entry]
+Name=Terminal
+Exec=/system/bin/st /system/etc/st_boot.sh
+Icon=/system/share/icons/google/round_power_button_white.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] etc/desktop_files/right.desktop={
+[Desktop Entry]
+Name=Placeholder
+Exec=true
+Icon=/system/share/icons/google/round_add_circle_button_white_translucent.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] etc/desktop_files/left.desktop={
+[Desktop Entry]
+Name=Placeholder
+Exec=true
+Icon=/system/share/icons/google/round_add_circle_button_white_translucent.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0755] etc/version.txt=opt/screenwm/version.txt
+
+# screenwm
+[type=file uid=0 gid=0 perms=0755] bin/screenwm={
+#/bin/sh
+SCREENWM_DIR=/system/opt/screenwm
+cd $SCREENWM_DIR
+./screenwm
+}
+[type=file uid=0 gid=0 perms=0755] opt/screenwm/screenwm=bin/screenwm
+[type=file uid=0 gid=0 perms=0755] opt/screenwm/theme.so=lib/libphoton.so.1
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/screenwm.ini={
+[General]
+background=images/background_1080p.png
+taskbar=bottom
+screenIdle=20
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/terminal.desktop={
+[Desktop Entry]
+Name=Terminal
+Exec=/system/bin/st /system/etc/st_boot.sh
+Icon=images/terminal_black.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/gears.desktop={
+[Desktop Entry]
+Name=Gears
+GenericName=gles2-gears
+Exec=/system/bin/gles2-gears
+Icon=images/gles2-gears.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/maze.desktop={
+[Desktop Entry]
+Name=Maze
+GenericName=gles2-maze
+Exec=/system/bin/gles2-maze
+Icon=images/gles2-maze.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/cube.desktop={
+[Desktop Entry]
+Name=Cube
+GenericName=vkcubepp
+Exec=/system/bin/vkcubepp
+Icon=images/vkcube.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/camera.desktop={
+[Desktop Entry]
+Name=Camera_Viewfinder
+GenericName=camera_example
+Exec=/system/bin/camera_example3_viewfinder
+Icon=/system/share/icons/google/video_icon_black.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/gpioctrl.desktop={
+[Desktop Entry]
+Name=GPIO-Controller
+GenericName=gpioctrl
+Exec=/system/bin/gpioctrl
+Icon=images/gpioctrl.png
+Categories=Utilities
+}
+[type=file uid=0 gid=0 perms=0644] opt/screenwm/patrace.desktop={
+[Desktop Entry]
+Name=Pattern Race
+GenericName=patrace
+Exec=/system/bin/patrace
+Icon=images/patrace.png
+Categories=Games
+}
+[perms=0755] opt/screenwm/images=opt/screenwm/images
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/browser.png=screenwm/images/browser.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/clock.png=screenwm/images/clock.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/cross.bmp=screenwm/images/cross.bmp
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/down_arrow.bmp=screenwm/images/down_arrow.bmp
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/gears.png=screenwm/images/gears.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/hand.bmp=screenwm/images/hand.bmp
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/ibeam.bmp=screenwm/images/ibeam.bmp
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/left_arrow.bmp=screenwm/images/left_arrow.bmp
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/net.png=screenwm/images/net.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/right_arrow.bmp=screenwm/images/right_arrow.bmp
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_close.png=screenwm/images/smoky_close.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_close_pressed.png=screenwm/images/smoky_close_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_max.png=screenwm/images/smoky_max.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_max_pressed.png=screenwm/images/smoky_max_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_min.png=screenwm/images/smoky_min.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_min_pressed.png=screenwm/images/smoky_min_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/smoky_min_pressed.png=screenwm/images/smoky_min_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/temp.png=screenwm/images/temp.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/terminal.png=screenwm/images/terminal.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_close_inactive.png=screenwm/themes/photon/photon_close_inactive.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_close.png=screenwm/themes/photon/photon_close.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_close_pressed.png=screenwm/themes/photon/photon_close_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_icon.png=screenwm/themes/photon/photon_icon.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_max_inactive.png=screenwm/themes/photon/photon_max_inactive.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_max.png=screenwm/themes/photon/photon_max.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_max_pressed.png=screenwm/themes/photon/photon_max_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_min_inactive.png=screenwm/themes/photon/photon_min_inactive.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_min.png=screenwm/themes/photon/photon_min.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_min_pressed.png=screenwm/themes/photon/photon_min_pressed.png
+[type=file uid=0 gid=0 perms=0444] opt/screenwm/images/photon_right_title_edge.png=screenwm/themes/photon/photon_right_title_edge.png
+
+# shared icons
+[perms=0444] share/icons=icons/icons

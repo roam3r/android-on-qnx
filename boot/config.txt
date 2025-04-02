@@ -1,0 +1,13 @@
+kernel=ifs-rpi4.bin
+arm_64bit=1
+enable_uart=1
+force_turbo=1
+enable_gic=1
+armstub=armstub8-gic.bin
+device_tree=bcm2711-rpi-4-b.dtb
+disable_overscan=1
+hdmi_cvt=800 480 60 6 0
+hdmi_group=2
+hdmi_mode=87
+hdmi_drive=2
+

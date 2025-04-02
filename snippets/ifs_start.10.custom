@@ -1,0 +1,12 @@
+    #10.custom
+    procmgr_symlink /system/etc/qwdi_wifi.conf /etc/qwdi_wifi.conf
+    procmgr_symlink /system/bin/bash /bin/bash
+    procmgr_symlink /system/bin/login /bin/login
+    procmgr_symlink __IFS_PATH__/getty /sbin/getty
+    procmgr_symlink /system/lib/graphics /usr/lib/graphics
+    procmgr_symlink /system/share/fonts /usr/share/fonts
+    procmgr_symlink /system/share/icons /usr/share/icons
+
+    FONTCONFIG_PATH=/system/etc/fontconfig
+    VIMRUNTIME=/system/share/vim/vim91
+    TERM=xterm-256color

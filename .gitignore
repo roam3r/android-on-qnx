@@ -1,0 +1,7 @@
+options_file
+build
+qnx*
+*.img
+*_bsp
+output.txt
+system/etc/ssl
