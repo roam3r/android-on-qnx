@@ -14,81 +14,78 @@
 # limitations under the License.
 #
 
-ROOT_DIR := $(notdir $(CURDIR))
-ifndef QCONFIG
-QCONFIG=qconfig.mk
-endif
-include $(QCONFIG)
-
 .PHONY: all clean
 
 MATERIAL_DESIGN_ICONS_VERSION=4.0.0
 
-all: round_power_button round_add_circle_button gears_icon cube_icon maze_icon video_icon
+all:
 
-# Download latest Material Icon's release zip file
-$(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION):
-	mkdir -p $(PWD)/icons/google
+# $1 == Icon to convert within material-design folder
+# $2 == Desired output size of icon
+# $3 == Output basename of icon. Suffix and extension will automatically be added
+# $4 == List of icon types to make. Allowed types are 'black', 'white', 'black_translucent', and 'white_translucent'
+define CONVERT_ICON
+material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1) : material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
+
+ifneq ($(filter black,$(4)),)
+icons/google/$(3)_black.png: material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1)
+	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1) -resize $(2)x$(2) -type TrueColorAlpha PNG32:$$@
+all: icons/google/$(3)_black.png
+endif
+
+ifneq ($(filter white,$(4)),)
+icons/google/$(3)_white.png: material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1)
+	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1) -resize $(2)x$(2) -type TrueColorAlpha +level-colors "#ffffff", PNG32:$$@
+all: icons/google/$(3)_white.png
+endif
+
+ifneq ($(filter black_translucent,$(4)),)
+icons/google/$(3)_black_translucent.png: material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1)
+	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1) \
+		-resize $(2)x$(2) -type TrueColorAlpha \
+	        -alpha set -background none -channel A -evaluate multiply 0.25 +channel \
+		PNG32:$$@
+all: icons/google/$(3)_black_translucent.png
+endif
+
+ifneq ($(filter white_translucent,$(4)),)
+icons/google/$(3)_white_translucent.png: material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1)
+	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/$(1) \
+		-resize $(2)x$(2) -type TrueColorAlpha +level-colors "#ffffff", \
+	        -alpha set -background none -channel A -evaluate multiply 0.25 +channel \
+		PNG32:$$@
+all: icons/google/$(3)_white_translucent.png
+endif
+
+endef
+
+# Download and extract latest Material Icon's release zip file
+$(MATERIAL_DESIGN_ICONS_VERSION).zip:
 	wget https://github.com/google/material-design-icons/archive/refs/tags/$(MATERIAL_DESIGN_ICONS_VERSION).zip
-	unzip $(MATERIAL_DESIGN_ICONS_VERSION).zip
-	$(RM_HOST) -rf $(MATERIAL_DESIGN_ICONS_VERSION).zip
 
-# Example targets downloading some Google icons for desktop customization
-# black icons are downloaded first, and then colorized to white icons with ImageMagick's convert utility
-round_power_button: $(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/action/power_settings_new/materialiconsround/black/res/drawable-xxxhdpi/round_power_settings_new_black_36.png -resize 128x128 -type TrueColorAlpha icons/google/round_power_button_black.bmp
-	convert icons/google/round_power_button_black.bmp PNG32:icons/google/round_power_button_black.png
-	convert icons/google/round_power_button_black.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/round_power_button_white.png
-	rm icons/google/round_power_button_black.bmp
+material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION): $(MATERIAL_DESIGN_ICONS_VERSION).zip
+	mkdir -p icons/google
+	unzip -DD $(MATERIAL_DESIGN_ICONS_VERSION).zip
 
-round_add_circle_button: $(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/content/add_circle_outline/materialiconsround/black/res/drawable-xxxhdpi/round_add_circle_outline_black_36.png -resize 128x128 -type TrueColorAlpha icons/google/round_add_circle_button_black.bmp
-	convert icons/google/round_add_circle_button_black.bmp PNG32:icons/google/round_add_circle_button_black.png
-	convert icons/google/round_add_circle_button_black.bmp +level-colors "#ffffff", icons/google/round_add_circle_button_white.bmp
-	convert icons/google/round_add_circle_button_white.bmp PNG32:icons/google/round_add_circle_button_white.png
-	convert icons/google/round_add_circle_button_black.bmp -alpha set -background none -channel A -evaluate multiply 0.25 +channel PNG32:icons/google/round_add_circle_button_black_translucent.png
-	convert icons/google/round_add_circle_button_white.bmp -alpha set -background none -channel A -evaluate multiply 0.25 +channel PNG32:icons/google/round_add_circle_button_white_translucent.png
-	rm icons/google/round_add_circle_button_*.bmp
+$(eval $(call CONVERT_ICON,android/action/power_settings_new/materialiconsround/black/res/drawable-xxxhdpi/round_power_settings_new_black_36.png,128,round_power_button,black white))
 
-gears_icon: $(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/action/settings/materialicons/black/res/drawable-xxxhdpi/baseline_settings_black_36.png -resize 128x128 -type TrueColorAlpha icons/google/gears_icon_black_large.bmp
-	convert icons/google/gears_icon_black_large.bmp PNG32:icons/google/gears_icon_black_large.png
-	convert icons/google/gears_icon_black_large.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/gears_icon_white_large.png
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/action/settings/materialicons/black/res/drawable-xxxhdpi/baseline_settings_black_36.png -resize 40x40 -type TrueColorAlpha icons/google/gears_icon_black.bmp
-	convert icons/google/gears_icon_black.bmp PNG32:icons/google/gears_icon_black.png
-	convert icons/google/gears_icon_black.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/gears_icon_white.png
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/action/settings/materialicons/black/res/drawable-xxxhdpi/baseline_settings_black_36.png -resize 40x40 -type TrueColorAlpha icons/google/gears_icon_black.bmp
-	rm icons/google/gears_icon_black*.bmp
+$(eval $(call CONVERT_ICON,android/content/add_circle_outline/materialiconsround/black/res/drawable-xxxhdpi/round_add_circle_outline_black_36.png,128,round_add_circle_button,black white black_translucent white_translucent))
 
-cube_icon: $(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/image/crop_square/materialicons/black/res/drawable-xxxhdpi/baseline_crop_square_black_36.png -resize 128x128 -type TrueColorAlpha icons/google/cube_icon_black_large.bmp
-	convert icons/google/cube_icon_black_large.bmp PNG32:icons/google/cube_icon_black_large.png
-	convert icons/google/cube_icon_black_large.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/cube_icon_white_large.png
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/image/crop_square/materialicons/black/res/drawable-xxxhdpi/baseline_crop_square_black_36.png -resize 40x40 -type TrueColorAlpha icons/google/cube_icon_black.bmp
-	convert icons/google/cube_icon_black.bmp PNG32:icons/google/cube_icon_black.png
-	convert icons/google/cube_icon_black.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/cube_icon_white.png
-	rm icons/google/cube_icon_black*.bmp
+$(eval $(call CONVERT_ICON,android/action/settings/materialicons/black/res/drawable-xxxhdpi/baseline_settings_black_36.png,128,gears_icon_large,black white))
+$(eval $(call CONVERT_ICON,android/action/settings/materialicons/black/res/drawable-xxxhdpi/baseline_settings_black_36.png,40,gears_icon,black white))
 
-maze_icon: $(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/navigation/subdirectory_arrow_left/materialiconssharp/black/res/drawable-xxxhdpi/sharp_subdirectory_arrow_left_black_36.png -resize 128x128 -type TrueColorAlpha icons/google/maze_icon_black_large.bmp
-	convert icons/google/maze_icon_black_large.bmp PNG32:icons/google/maze_icon_black_large.png
-	convert icons/google/maze_icon_black_large.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/maze_icon_white_large.png
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/navigation/subdirectory_arrow_left/materialiconssharp/black/res/drawable-xxxhdpi/sharp_subdirectory_arrow_left_black_36.png -resize 40x40 -type TrueColorAlpha icons/google/maze_icon_black.bmp
-	convert icons/google/maze_icon_black.bmp PNG32:icons/google/maze_icon_black.png
-	convert icons/google/maze_icon_black.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/maze_icon_white.png
-	rm icons/google/maze_icon_black*.bmp
+$(eval $(call CONVERT_ICON,android/image/crop_square/materialicons/black/res/drawable-xxxhdpi/baseline_crop_square_black_36.png,128,cube_icon_large,black white))
+$(eval $(call CONVERT_ICON,android/image/crop_square/materialicons/black/res/drawable-xxxhdpi/baseline_crop_square_black_36.png,40,cube_icon,black white))
 
-video_icon: $(PWD)/material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/av/videocam/materialicons/black/res/drawable-xxxhdpi/baseline_videocam_black_36.png -resize 128x128 -type TrueColorAlpha icons/google/video_icon_black_large.bmp
-	convert icons/google/video_icon_black_large.bmp PNG32:icons/google/video_icon_black_large.png
-	convert icons/google/video_icon_black_large.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/video_icon_white_large.png
-	convert material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)/android/av/videocam/materialicons/black/res/drawable-xxxhdpi/baseline_videocam_black_36.png -resize 40x40 -type TrueColorAlpha icons/google/video_icon_black.bmp
-	convert icons/google/video_icon_black.bmp PNG32:icons/google/video_icon_black.png
-	convert icons/google/video_icon_black.bmp -type TrueColorAlpha +level-colors "#ffffff", PNG32:icons/google/video_icon_white.png
-	rm icons/google/video_icon_black*.bmp
+$(eval $(call CONVERT_ICON,android/navigation/subdirectory_arrow_left/materialiconssharp/black/res/drawable-xxxhdpi/sharp_subdirectory_arrow_left_black_36.png,128,maze_icon_large,black white))
+$(eval $(call CONVERT_ICON,android/navigation/subdirectory_arrow_left/materialiconssharp/black/res/drawable-xxxhdpi/sharp_subdirectory_arrow_left_black_36.png,40,maze_icon,black white))
+
+$(eval $(call CONVERT_ICON,android/av/videocam/materialicons/black/res/drawable-xxxhdpi/baseline_videocam_black_36.png,128,video_icon_large,black white))
+$(eval $(call CONVERT_ICON,android/av/videocam/materialicons/black/res/drawable-xxxhdpi/baseline_videocam_black_36.png,40,video_icon,black white))
 
 clean:
-	$(RM_HOST) -rf *$(MATERIAL_DESIGN_ICONS_VERSION)*
-	$(RM_HOST) -rf $(PWD)/icons
+	rm -rf icons/google
+	rm -rf material-design-icons-$(MATERIAL_DESIGN_ICONS_VERSION)
+	rm -rf $(MATERIAL_DESIGN_ICONS_VERSION).zip
 
 -include $(BUILD_TEMPLATE)/template.mk

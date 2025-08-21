@@ -23,66 +23,80 @@ include $(QCONFIG)
 # versions of fonts to download
 DEJAVU_VERSION=2.37
 FONT_AWESOME_VERSION=6.7.2
+FONTCONFIG_SHA=5523f3c5a2f1224d831ec4cd7981d8101390a5f9
+GOOGLE_FONT_SHA=48d15b3193a0d26077155ab1a174c148c9ba6f06
+
+
+FONT_DST=build/stage/usr/share/fonts
+FONTCONFIG_STAGE=build/stage/etc/fontconfig
+FONTCONFIG_DST=$(FONTCONFIG_STAGE)/conf.avail
+FONTS=dejavu-fonts-ttf-$(DEJAVU_VERSION) \
+      dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION) \
+      google_fonts_$(GOOGLE_FONT_SHA) \
+      fontawesome-free-$(FONT_AWESOME_VERSION)-desktop
 
 .PHONY: all clean
 
-all: setup_dirs dejavu-fonts-ttf-$(DEJAVU_VERSION) dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION) google_roboto fontawesome-free-$(FONT_AWESOME_VERSION)-desktop setup_confd
+all: build/confd_setup
 
-fontconfig_repo:
-	git clone https://github.com/qnx-ports/fontconfig.git fontconfig_repo
+build:
+	mkdir -p build
 
-google_fonts:
-	wget https://github.com/google/fonts/archive/main.zip
-	unzip main.zip
-	mv fonts-main google_fonts
-	$(RM_HOST) -rf main.zip
+build/fontconfig:| build
+	cd build && \
+        git clone https://github.com/qnx-ports/fontconfig.git && \
+	cd fontconfig && \
+	git checkout $(FONTCONFIG_SHA)
 
-setup_dirs: fontconfig_repo
-	mkdir -p fontconfig
-	mkdir -p fontconfig/conf.avail
-	mkdir -p fontconfig/conf.d
-	mkdir -p ttf_otf
-	cp -r fontconfig_repo/conf.d/* fontconfig/conf.avail
-	rm fontconfig/conf.avail/05-reset-dirs-sample.conf
-	sed -i '/<description/d; /its\:/d' fontconfig/conf.avail/*conf
-	cp local.conf fontconfig
-	$(RM_HOST) -rf fontconfig_repo
+$(FONT_DST):
+	mkdir -p $(FONT_DST)
+$(FONTCONFIG_DST): build/fontconfig
+	mkdir -p $(FONTCONFIG_STAGE)/conf.d
+	mkdir -p $(FONTCONFIG_DST)
+	cp -r build/fontconfig/conf.d/* $(FONTCONFIG_DST)
+	$(RM_HOST) $(FONTCONFIG_DST)/05-reset-dirs-sample.conf
+	sed -i '/<description/d; /its\:/d' $(FONTCONFIG_DST)/*.conf
+	cp local.conf $(FONTCONFIG_DST)
 
-dejavu-fonts-ttf-$(DEJAVU_VERSION):
-	wget http://sourceforge.net/projects/dejavu/files/dejavu/$(DEJAVU_VERSION)/dejavu-fonts-ttf-$(DEJAVU_VERSION).zip
-	unzip -o dejavu-fonts-ttf-$(DEJAVU_VERSION).zip
-	mv dejavu-fonts-ttf-$(DEJAVU_VERSION)/fontconfig/* fontconfig/conf.avail
-	mv dejavu-fonts-ttf-$(DEJAVU_VERSION)/ttf/* ttf_otf
+build/dejavu-fonts-ttf-$(DEJAVU_VERSION):| build $(FONT_DST) $(FONTCONFIG_DST)
+	wget -P build http://sourceforge.net/projects/dejavu/files/dejavu/$(DEJAVU_VERSION)/dejavu-fonts-ttf-$(DEJAVU_VERSION).zip
+	cd build && unzip -DD -o dejavu-fonts-ttf-$(DEJAVU_VERSION).zip
+	cp build/dejavu-fonts-ttf-$(DEJAVU_VERSION)/fontconfig/* $(FONTCONFIG_DST)
+	cp build/dejavu-fonts-ttf-$(DEJAVU_VERSION)/ttf/* $(FONT_DST)
 
-dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION):
-	wget http://sourceforge.net/projects/dejavu/files/dejavu/$(DEJAVU_VERSION)/dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION).zip
-	unzip -o dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION).zip
-	mv dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION)/fontconfig/* fontconfig/conf.avail
-	mv dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION)/ttf/* ttf_otf
+build/dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION):| build $(FONT_DST) $(FONTCONFIG_DST)
+	wget -P build http://sourceforge.net/projects/dejavu/files/dejavu/$(DEJAVU_VERSION)/dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION).zip
+	cd build && unzip -DD -o dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION).zip
+	cp build/dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION)/fontconfig/* $(FONTCONFIG_DST)
+	cp build/dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION)/ttf/* $(FONT_DST)
 
-google_roboto: google_fonts
-	cp google_fonts/ofl/robotomono/RobotoMono-Italic[wght].ttf ttf_otf
-	cp google_fonts/ofl/robotomono/RobotoMono[wght].ttf ttf_otf
-	cp google_fonts/apache/robotoslab/RobotoSlab[wght].ttf ttf_otf
-	cp google_fonts/axisregistry/tests/data/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght].ttf ttf_otf
-	cp google_fonts/ofl/robotoserif/RobotoSerif-Italic[GRAD,opsz,wdth,wght].ttf ttf_otf
-	cp google_fonts/ofl/robotoserif/RobotoSerif[GRAD,opsz,wdth,wght].ttf ttf_otf
-	cp google_fonts/ofl/roboto/Roboto-Italic[wdth,wght].ttf ttf_otf
-	cp google_fonts/ofl/roboto/Roboto[wdth,wght].ttf ttf_otf
-	cp google_fonts/ofl/robotoflex/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght].ttf ttf_otf
-	cp google_fonts/ofl/robotocondensed/RobotoCondensed-Italic[wght].ttf ttf_otf
-	cp google_fonts/ofl/robotocondensed/RobotoCondensed[wght].ttf ttf_otf
+build/google_fonts_$(GOOGLE_FONT_SHA).zip:| build
+	wget -O $@ https://github.com/google/fonts/archive/$(GOOGLE_FONT_SHA).zip
+build/google_fonts_$(GOOGLE_FONT_SHA): build/google_fonts_$(GOOGLE_FONT_SHA).zip | build $(FONT_DST) $(FONTCONFIG_DST)
+	$(RM_HOST) -rf $@
+	cd build && unzip -DD $(notdir $<)
+	mv build/fonts-$(GOOGLE_FONT_SHA) $@
+	cp $@/ofl/robotomono/RobotoMono-Italic[wght].ttf $(FONT_DST)
+	cp $@/ofl/robotomono/RobotoMono[wght].ttf $(FONT_DST)
+	cp $@/apache/robotoslab/RobotoSlab[wght].ttf $(FONT_DST)
+	cp $@/ofl/robotoserif/RobotoSerif-Italic[GRAD,opsz,wdth,wght].ttf $(FONT_DST)
+	cp $@/ofl/robotoserif/RobotoSerif[GRAD,opsz,wdth,wght].ttf $(FONT_DST)
+	cp $@/ofl/roboto/Roboto-Italic[wdth,wght].ttf $(FONT_DST)
+	cp $@/ofl/roboto/Roboto[wdth,wght].ttf $(FONT_DST)
+	cp $@/ofl/robotoflex/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght].ttf $(FONT_DST)
+	cp $@/ofl/robotocondensed/RobotoCondensed-Italic[wght].ttf $(FONT_DST)
+	cp $@/ofl/robotocondensed/RobotoCondensed[wght].ttf $(FONT_DST)
 
-fontawesome-free-$(FONT_AWESOME_VERSION)-desktop:
-	wget https://use.fontawesome.com/releases/v6.7.2/fontawesome-free-6.7.2-desktop.zip
-	unzip fontawesome-free-$(FONT_AWESOME_VERSION)-desktop.zip
-	cp fontawesome-free-$(FONT_AWESOME_VERSION)-desktop/otfs/* ttf_otf
+build/fontawesome-free-$(FONT_AWESOME_VERSION)-desktop:| build $(FONT_DST) $(FONTCONFIG_DST)
+	wget -P build https://use.fontawesome.com/releases/v$(FONT_AWESOME_VERSION)/fontawesome-free-$(FONT_AWESOME_VERSION)-desktop.zip
+	cd build && unzip -DD fontawesome-free-$(FONT_AWESOME_VERSION)-desktop.zip
+	cp build/fontawesome-free-$(FONT_AWESOME_VERSION)-desktop/otfs/* $(FONT_DST)
 
-setup_confd: dejavu-fonts-ttf-$(DEJAVU_VERSION) dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION) google_roboto
-	$(foreach file,$(wildcard fontconfig/conf.avail/*), cd fontconfig/conf.d; $(LN_HOST) ../../$(file) $(notdir $(file));cd ../..;)
-	cd ..
+build/confd_setup: $(addprefix build/,$(FONTS)) | $(FONTCONFIG_DST)
+	$(foreach file,$(notdir $(wildcard $(FONTCONFIG_DST)/*)),$(LN_HOST) ../conf.avail/$(file) $(FONTCONFIG_STAGE)/conf.d/$(file);)
+	touch $@
 
 clean:
-	$(RM_HOST) -rf dejavu-fonts-ttf-$(DEJAVU_VERSION)* dejavu-lgc-fonts-ttf-$(DEJAVU_VERSION)* fontawesome-free-$(FONT_AWESOME_VERSION)-desktop* fontconfig ttf_otf *_fonts fonts-main main.zip
+	$(RM_HOST) -rf build
 
 -include $(BUILD_TEMPLATE)/template.mk
