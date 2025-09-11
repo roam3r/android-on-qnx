@@ -2,8 +2,8 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
 index e04cefd..e26bd32 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -113,6 +113,9 @@ if(WIN32)
-       target_link_options(SDL2_net PRIVATE -static-libgcc)
+@@ -102,6 +102,9 @@ if(WIN32)
+         target_sources(SDL2_net PRIVATE version.rc)
      endif()
  endif()
 +if(UNIX AND NOT ANDROID)

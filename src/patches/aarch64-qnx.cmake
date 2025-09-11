@@ -8,8 +8,8 @@ set(arch nto${CMAKE_SYSTEM_PROCESSOR})
 
 set(CMAKE_AS "$ENV{QNX_HOST}/usr/bin/${arch}-as")
 set(CMAKE_AR "$ENV{QNX_HOST}/usr/bin/${arch}-ar")
-set(CMAKE_C_COMPILER "$ENV{QNX_HOST}/usr/bin/${arch}-gcc")
-set(CMAKE_CXX_COMPILER "$ENV{QNX_HOST}/usr/bin/${arch}-g++")
+set(CMAKE_C_COMPILER "$ENV{QNX_HOST}/usr/bin/qcc")
+set(CMAKE_CXX_COMPILER "$ENV{QNX_HOST}/usr/bin/q++")
 set(CMAKE_LINKER "$ENV{QNX_HOST}/usr/bin/${arch}-ld")
 
 set(CMAKE_C_COMPILER_TARGET "gcc_ntoaarch64le")
@@ -31,3 +31,8 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 # Suggested in thread to disable using pkg-config to find stuff
 set(ENV{PKG_CONFIG_LIBDIR} "/do_not_use_pkg_config_when_cross_compiling")
 set(ENV{PKG_CONFIG_PATH} "/do_not_use_pkg_config_when_cross_compiling")
+
+# Required to get CMake to correctly identify implicit include paths
+set(CMAKE_C_VERBOSE_COMPILE_FLAG "-v -Wc,-v")
+set(CMAKE_CXX_VERBOSE_COMPILE_FLAG "-v -Wc,-v")
+
