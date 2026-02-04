@@ -21,7 +21,7 @@ endif
 include $(QCONFIG)
 unexport ROOT_DIR
 
-.PHONY: all clean boot assets src force_sdp_update
+.PHONY: all clean boot force_sdp_update
 
 # Include config file if it exists. Set a default location
 # if one hasn't been explicitly given.
@@ -66,8 +66,6 @@ endif
 
 BOOT=$(PROJECT_DIR)/boot/build/$(TARGET)
 SYSTEM=$(PROJECT_DIR)/system
-ASSETS=$(PROJECT_DIR)/assets
-SRC=$(PROJECT_DIR)/src/stage
 BUILD_VERSION_FILE=$(BUILD)/cti_build_version.txt
 STAGE_QNX_SDP=$(PROJECT_DIR)/qnx800
 
@@ -117,12 +115,6 @@ clean:
 boot:
 	$(MAKE) -Cboot TARGET=$(TARGET)
 
-assets:
-	$(MAKE) -Cassets
-
-src:
-	/bin/bash -c "set -a && source $(STAGE_QNX_SDP)/qnxsdp-env.sh && make -Csrc TARGET=$(TARGET)"
-
 system/etc/ssl/certs/cacert.pem:
 	mkdir -p system/etc/ssl/certs
 	curl --show-error --fail --etag-save "$(PROJECT_DIR)/system/etc/ssl/certs/etag.txt" -o $@ "https://curl.se/ca/cacert.pem"
@@ -166,9 +158,7 @@ endef
 # The default dependencies valid for any target
 TARGET_BASE_DEPS = build_version \
 		   $(PROJECT_DIR)/qnx800 \
-                   system/etc/ssl/certs/cacert.pem \
-		   assets \
-		   src
+                   system/etc/ssl/certs/cacert.pem
 
 # Include target specific rules
 include targets/$(TARGET)/rules.mk
