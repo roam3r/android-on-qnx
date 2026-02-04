@@ -3,8 +3,6 @@
 
 . /data/var/etc/settings/network
 
-ip6addrctl install /system/etc/ip6addrctl.conf
-
 if [ ! -z "$IP_ADDR" ] && [ ! "$IP_ADDR" = "dhcp" ]; then
   # Using a static IP so dhcp won't automatically start mdnsd for us
   mdnsd
