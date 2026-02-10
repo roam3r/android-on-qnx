@@ -1,0 +1,39 @@
+################################################################################################
+## Missing files (delta to rpi4-hypervisor.build from upstream)
+################################################################################################
+lib/libfdt.so.1=usr/lib/libfdt.so.1
+lib/libfdt.so=usr/lib/libfdt.so
+
+################################################################################################
+## Guest images
+################################################################################################
+[search=../../guests/images/guest-1 -followlink] /guests/qnx-guest/qnx800-guest-1.ifs = qnx800-guest-1.ifs
+[search=../../guests/images/guest-1 -followlink] /guests/qnx-guest/qnx800-guest-1.qvmconf = qnx800-guest-1.qvmconf
+
+#[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/Image = Image
+#[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/image-qnxcabin-qvmaarch64.rootfs.ext4 = image-qnxcabin-qvmaarch64.rootfs.ext4
+#[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/linux-guest.qvmconf = linux-guest.qvmconf
+
+################################################################################################
+## Hypervisor Virtual Devices (remove any that are not needed)
+################################################################################################
+# AARCH64LE-specific Virtual Devices
+/lib/dll/vdev-pl011.so=lib/dll/vdev-pl011.so
+/lib/dll/vdev-virtio-console.so=lib/dll/vdev-virtio-console.so
+/lib/dll/vdev-shmem.so=lib/dll/vdev-shmem.so
+/lib/dll/vdev-virtio-net.so=lib/dll/vdev-virtio-net.so
+/lib/dll/vdev-virtio-blk.so=lib/dll/vdev-virtio-blk.so
+
+################################################################################################
+## Block drivers
+################################################################################################
+#/sbin/devb-ram=devb-ram
+
+
+############################################################################################
+## Hypervisor virtio-blk example devices for QNX guest BSP systems
+##
+##  - remove if not required by your system
+############################################################################################
+#display_msg "Creating example ram disks for guests to use"
+#devb-ram ram capacity=262144 disk name=qvmdisk

@@ -11,6 +11,7 @@
 com.qnx.qnx800.bsp.hw.raspberrypi_bcm2711_rpi4/0.2.0.00334T202507311443L
 com.qnx.qnx800.target.pci.hw.bcm2711/3.0.0.02005T202411230033L
 
+# ----------- seemingly not used bsp packages but without them wifi stops workings -------
 # Sensor Framework experimental packages
 com.qnx.qnx800.target.sf.hw.rpi4/0.3.0.00207T202507171524L
 # The above package depends on
@@ -27,9 +28,21 @@ com.qnx.qnx800.target.sf.camera.imx219/0.3.0.00207T202507171524L
 com.qnx.qnx800.target.sf.camera.imx390/0.3.0.00207T202507171524L
 com.qnx.qnx800.target.sf.camera.ov2312/0.3.0.00207T202507171524L
 
+# ----------- end of unused bsp packages -------
+
+
+# Hypervisor packages
+com.qnx.qnx800.target.hypervisor.group
+com.qnx.qnx800.bsp.hypervisor_guest_arm
+
 # Screen / Graphics / HID packages
 com.qnx.qnx800.target.screen.board.drm/4.0.1.00106T202312020421L
 com.qnx.qnx800.target.screen.board.rpi4/4.0.1.00106T202312020421L
+
+# Graphics mesa support
+com.qnx.qnx800.target.screen.board.rpi.mesa
+com.qnx.qnx800.target.screen.board.rpi.server
+com.qnx.qnx800.target.screen.board.common_drm
 
 # WI-FI packages
 com.qnx.qnx800.target.net.wpa_supplicant_2.11.iosock/0.0.3.00001T202504101050L

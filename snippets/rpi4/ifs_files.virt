@@ -1,0 +1,32 @@
+################################################################################################
+## Hypervisor files
+################################################################################################
+/sbin/qvm=sbin/qvm
+[+optional] /bin/qvm-check = bin/qvm-check
+
+################################################################################################
+## Hypervisor Virtual Devices (remove any that are not needed)
+################################################################################################
+/lib/dll/vdev-progress.so=lib/dll/vdev-progress.so
+/lib/dll/vdev-ser8250.so=lib/dll/vdev-ser8250.so
+#/lib/dll/vdev-shmem.so=lib/dll/vdev-shmem.so
+#/lib/dll/vdev-virtio-blk.so=lib/dll/vdev-virtio-blk.so
+#/lib/dll/vdev-virtio-console.so=lib/dll/vdev-virtio-console.so
+/lib/dll/vdev-virtio-net.so=lib/dll/vdev-virtio-net.so
+/lib/dll/vdev-smmu.so=lib/dll/vdev-smmu.so
+/lib/dll/vdev-virtio-entropy.so=lib/dll/vdev-virtio-entropy.so
+
+# AARCH64LE-specific Virtual Devices
+#/lib/dll/vdev-pl011.so=lib/dll/vdev-pl011.so
+/lib/dll/vdev-wdt-sp805.so=lib/dll/vdev-wdt-sp805.so
+
+################################################################################################
+## Hypervisor Miscellaneous
+################################################################################################
+
+# These utilities can be used to start and access multiple guests from a single
+# console/shell. Generally, it is preferred to start a 2nd/subsequent guest via
+# an additional shell (e.g. ssh). But if that is not an option, these are here
+# to fill that gap.
+[+optional +dupignore] /bin/dtach=bin/dtach
+[+optional +dupignore] /usr/bin/dvtm=usr/bin/dvtm

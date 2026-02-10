@@ -19,7 +19,7 @@ function postgen()
     # We want it to be /bin/bash so post-process it now.
     if [ -e output/build/passwd ]; then
         echo "CTI: Post-processing output/build/passwd"
-        sed -i "s/\/bin\/sh/\/bin\/bash/" output/build/passwd
+#        sed -i "s/\/bin\/sh/\/bin\/bash/" output/build/passwd
     fi
 
     # By default, mkqnximage allows root-login via ssh using cert authentication.
@@ -28,7 +28,12 @@ function postgen()
     # difficult as that is an inline file in system.build
     if [ -e output/build/system.build ]; then
         echo "CTI: Post-processing output/build/system.build"
-        sed -i -e '/sshd_config={/,/^}/{/sshd_config={/aPermitRootLogin no' -e '}' output/build/system.build
+        sed -i -e '/sshd_config={/,/^}/{/sshd_config={/aPermitRootLogin yes' -e '}' output/build/system.build
+    fi
+
+    if [ -e output/build/ifs.build ]; then
+        echo "CTI: Post-processing output/build/if1.build to add hypervisor config"
+        sed -i '/^[[:space:]]*startup-bcm2711-rpi4\b/ {/-Q enable,el1-host/! s/$/-Q enable,el1-host/}' output/build/ifs.build
     fi
 }
 

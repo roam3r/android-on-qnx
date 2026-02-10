@@ -162,3 +162,5 @@ TARGET_BASE_DEPS = build_version \
 
 # Include target specific rules
 include targets/$(TARGET)/rules.mk
+
+# write guests Makefile to automatically build from  com.qnx.qnx800.bsp.hypervisor_guest_arm
