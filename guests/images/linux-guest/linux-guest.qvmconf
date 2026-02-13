@@ -1,0 +1,35 @@
+system linux-arm64-guest
+#logger fatal,internal,error,warn,info,debug slog
+cpu
+cpu
+ram 0x80000000,128m
+load Image
+cmdline "console=ttyAMA0,115200 earlycon=pl011,mmio,0x1c090000 debug loglevel=9 ignore_loglevel root=/dev/vda rootfstype=ext4 rw rootwait"
+vdev gic version 2
+vdev pl011
+    hostdev >-
+    loc 0x1c090000
+    intr gic:37
+#vdev ser8250
+#        intr myioapic:4
+#vdev timer8254
+#        intr myioapic:0
+#vdev mc146818
+#        reg 0x0b,0x02
+vdev shmem
+vdev virtio-net
+        peer /dev/vdevpeers/vp1
+        peerfeats 0x00007fc3 # Turn on all allowed virtio feature bits
+        name guest_to_guest
+#An example block device. Note that this file has to be created somewhere.
+# In this case, the file is created using devb-ram in the host
+vdev virtio-blk
+        hostdev /system/guests/linux-guest/Image.rootfs
+#vdev pckeyboard
+#vdev 8259
+#        loc 0x20
+#vdev 8259
+#        loc 0xa0
+#vdev hpet
+#        loc 0xf8008000
+#        intr myioapic:0,myioapic:8,myioapic:10

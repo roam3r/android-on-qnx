@@ -30,11 +30,6 @@ function postgen()
         echo "CTI: Post-processing output/build/system.build"
         sed -i -e '/sshd_config={/,/^}/{/sshd_config={/aPermitRootLogin yes' -e '}' output/build/system.build
     fi
-
-    if [ -e output/build/ifs.build ]; then
-        echo "CTI: Post-processing output/build/if1.build to add hypervisor config"
-        sed -i '/^[[:space:]]*startup-bcm2711-rpi4\b/ {/-Q enable,el1-host/! s/$/-Q enable,el1-host/}' output/build/ifs.build
-    fi
 }
 
 case "$1" in

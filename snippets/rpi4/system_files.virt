@@ -7,12 +7,12 @@ lib/libfdt.so=usr/lib/libfdt.so
 ################################################################################################
 ## Guest images
 ################################################################################################
-[search=../../guests/images/guest-1 -followlink] /guests/qnx-guest/qnx800-guest-1.ifs = qnx800-guest-1.ifs
-[search=../../guests/images/guest-1 -followlink] /guests/qnx-guest/qnx800-guest-1.qvmconf = qnx800-guest-1.qvmconf
+#[search=../../guests/images/guest-1 -followlink] /guests/qnx-guest/qnx800-guest-1.ifs = qnx800-guest-1.ifs
+#[search=../../guests/images/guest-1 -followlink] /guests/qnx-guest/qnx800-guest-1.qvmconf = qnx800-guest-1.qvmconf
 
-#[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/Image = Image
-#[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/image-qnxcabin-qvmaarch64.rootfs.ext4 = image-qnxcabin-qvmaarch64.rootfs.ext4
-#[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/linux-guest.qvmconf = linux-guest.qvmconf
+[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/Image = Image
+[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/Image.rootfs = image-qnxcabin-qvmaarch64.rootfs.ext4
+[search=../../guests/images/linux-guest -followlink] /guests/linux-guest/linux-guest.qvmconf = linux-guest.qvmconf
 
 ################################################################################################
 ## Hypervisor Virtual Devices (remove any that are not needed)
