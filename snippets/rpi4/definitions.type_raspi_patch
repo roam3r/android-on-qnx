@@ -3,9 +3,7 @@
 #undef __DEVB_OPTS__
 #define __DEVB_OPTS__ mem name=below1G sdio addr=0xfe340000,irq=158,timing=~hs:~ddr
 
-#define __WIFIDRIVER__ -o config=/system/etc/io-sock/io-sock.conf -d qwdi_dhd_sdio-2_11-rpi4
+#define __WIFIDRIVER__ -d em -m vdevpeer-net -o config=/system/etc/io-sock/io-sock.conf -d qwdi_dhd_sdio-2_11-rpi4
 #define __WIFIDEVICE__ bcm0
-
-#define __IOSOCK_QVM_OPTIONS__ -d em -m vdevpeer-net
 
 #define __STARTUP_OPTS__ -r 0,4096,1 -Q enable,el1-host

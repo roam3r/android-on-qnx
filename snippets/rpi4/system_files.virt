@@ -21,8 +21,11 @@ lib/libfdt.so=usr/lib/libfdt.so
 /lib/dll/vdev-pl011.so=lib/dll/vdev-pl011.so
 /lib/dll/vdev-virtio-console.so=lib/dll/vdev-virtio-console.so
 /lib/dll/vdev-shmem.so=lib/dll/vdev-shmem.so
-/lib/dll/vdev-virtio-net.so=lib/dll/vdev-virtio-net.so
 /lib/dll/vdev-virtio-blk.so=lib/dll/vdev-virtio-blk.so
+## Hypervisor Networking
+/lib/dll/vdev-virtio-net.so=lib/dll/vdev-virtio-net.so
+/lib/dll/mods-vdevpeer-net.so=lib/dll/mods-vdevpeer-net.so
+/lib/dll/devs-em.so=lib/dll/devs-em.so
 
 ################################################################################################
 ## Block drivers

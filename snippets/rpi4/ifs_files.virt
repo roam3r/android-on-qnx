@@ -30,3 +30,8 @@
 # to fill that gap.
 [+optional +dupignore] /bin/dtach=bin/dtach
 [+optional +dupignore] /usr/bin/dvtm=usr/bin/dvtm
+
+################################################################################################
+## Hypervisor Networking
+################################################################################################
+/sbin/vpctl=sbin/vpctl
