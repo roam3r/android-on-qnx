@@ -1,27 +1,22 @@
 system linux-arm64-guest
+# log to slog instead of qvm stdout
 #logger fatal,internal,error,warn,info,debug slog
 cpu
 cpu
-ram 0x80000000,128m
+ram 0x80000000,512m
 load Image
 cmdline "console=ttyAMA0,115200 earlycon=pl011,mmio,0x1c090000 debug loglevel=9 ignore_loglevel root=/dev/vda rootfstype=ext4 rw "
+# seems some ICC_REG not impelemnted in gic v3, fallback to v2
 vdev gic version 2
-#vdev virtio-console
-#     hostdev -
 vdev pl011
     hostdev -
     loc 0x1c090000
     intr gic:37
-#vdev ser8250
-#        intr myioapic:4
-#vdev timer8254
-#        intr myioapic:0
-#vdev mc146818
-#        reg 0x0b,0x02
+# alternative to pl011
+#vdev virtio-console
+#     hostdev -
 vdev shmem
 vdev virtio-net
-  loc 0x1c130000
-  intr gic:79
   name p2p
   peer /dev/vdevpeers/vp0
 # current implemented set in qnx SDP 8.0
@@ -30,11 +25,3 @@ vdev virtio-net
 # In this case, the file is rootfs file generatd by yocto
 vdev virtio-blk
         hostdev /system/guests/linux-guest/Image.rootfs
-#vdev pckeyboard
-#vdev 8259
-#        loc 0x20
-#vdev 8259
-#        loc 0xa0
-#vdev hpet
-#        loc 0xf8008000
-#        intr myioapic:0,myioapic:8,myioapic:10

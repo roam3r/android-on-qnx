@@ -1,4 +1,4 @@
-system linux-arm64-guest
+system android-arm64-guest
 # log to slog instead of qvm stdout
 #logger fatal,internal,error,warn,info,debug slog
 cpu
