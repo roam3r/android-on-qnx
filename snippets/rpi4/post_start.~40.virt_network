@@ -1,0 +1,7 @@
+ifconfig vp0 create up
+/sbin/vpctl vp0 peer=/dev/qvm/linux-arm64-guest/p2p bind=/dev/vdevpeers/vp0
+sysctl -w net.link.bridge.inherit_mac=1 > /dev/null
+ifconfig bridge0 create up addm vp0 addm genet0
+
+# make sure checksum calculation happen on software level
+ifconfig bridge0 -txcsum -txcsum6 -tso6 -tso4

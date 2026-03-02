@@ -31,6 +31,7 @@ lib/libfdt.so=usr/lib/libfdt.so
 /lib/dll/vdev-virtio-net.so=lib/dll/vdev-virtio-net.so
 /lib/dll/mods-vdevpeer-net.so=lib/dll/mods-vdevpeer-net.so
 /lib/dll/devs-em.so=lib/dll/devs-em.so
+/lib/dll/mods-phy_fdt.so=lib/dll/mods-phy_fdt.so
 
 ################################################################################################
 ## Block drivers
