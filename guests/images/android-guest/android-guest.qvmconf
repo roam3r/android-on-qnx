@@ -6,7 +6,8 @@ cpu
 ram 0x80000000,512m
 load Image
 initrd load combined_ramdisk
-cmdline "console=hvc0 printk.devkmsg=on audit=0 panic=-1 8250.nr_uarts=1 cma=0 firmware_class.path=/vendor/etc/ loop.max_part=7 init=/init kunit.enable=1 androidboot.verifiedbootstate=orange androidboot.selinux=permissive androidboot.boot_devices=vdevs/0.pci enforcing=0 androidboot.force_normal_boot=1 androidboot.slot_suffix=_a androidboot.hardware=cutf_cvm androidboot.serialno=CUTTLEFISHCVD01 androidboot.cf_devcfg=1 androidboot.cpuvulkan.version=0 androidboot.hardware.gralloc=minigbm androidboot.hardware.hwcomposer=ranchu androidboot.hardware.egl=mesa androidboot.hardware.hwcomposer.mode=client androidboot.hardware.hwcomposer.display_finder_mode=drm androidboot.lcd_density=160 androidboot.wifi_mac_prefix=5554 androidboot.fstab_name=fstab androidboot.fstab_suffix=trout bootconfig"
+# use console=ttyAMA0,115200 to get kernel logs combined with pl011 vdev and set loglevel=9
+cmdline "console=hvc0 printk.devkmsg=on loglevel=1 audit=0 panic=-1 8250.nr_uarts=1 cma=0 firmware_class.path=/vendor/etc/ loop.max_part=7 init=/init kunit.enable=1 androidboot.verifiedbootstate=orange androidboot.selinux=permissive androidboot.boot_devices=vdevs/0.pci enforcing=0 androidboot.force_normal_boot=1 androidboot.slot_suffix=_a androidboot.hardware=cutf_cvm androidboot.serialno=CUTTLEFISHCVD01 androidboot.cf_devcfg=1 androidboot.cpuvulkan.version=0 androidboot.hardware.gralloc=minigbm androidboot.hardware.hwcomposer=ranchu androidboot.hardware.egl=mesa androidboot.hardware.hwcomposer.mode=client androidboot.hardware.hwcomposer.display_finder_mode=drm androidboot.lcd_density=160 androidboot.wifi_mac_prefix=5554 androidboot.fstab_name=fstab androidboot.fstab_suffix=trout bootconfig"
 # seems some ICC_REG not impelemnted in gic v3, fallback to v2
 vdev gic version 2
 #vdev pl011
@@ -25,3 +26,6 @@ vdev virtio-blk
    hostdev /system/guests/android-guest/android14-disk.img
 vdev virtio-blk
    hostdev /system/guests/android-guest/metadata-partition.img
+
+#vdev virtio-gpu
+#   gfxstream

@@ -18,6 +18,7 @@ lib/libfdt.so=usr/lib/libfdt.so
 [search=../../guests/images/android-guest +followlink] /guests/android-guest/android14-disk.img = android14-disk.img
 [search=../../guests/images/android-guest +followlink] /guests/android-guest/metadata-partition.img = metadata-partition.img
 [search=../../guests/images/android-guest +followlink] /guests/android-guest/android-guest.qvmconf = android-guest.qvmconf
+[search=../../guests/images/android-guest +followlink] /guests/android-guest/combined_ramdisk = combined_ramdisk
 
 ################################################################################################
 ## Hypervisor Virtual Devices (remove any that are not needed)
