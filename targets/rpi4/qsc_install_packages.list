@@ -29,5 +29,3 @@ com.qnx.qnx800.target.net.wpa_supplicant_2.11.iosock/0.0.3.00001T202504101050L
 com.qnx.qnx800.target.driver.cypress_dhd_sdio/0.0.3.00001T202504240821L
 com.qnx.qnx800.target.driver.cypress_dhd_sdio_rpi4_2_11/0.0.4.02528T202505091501L
 
-# Graphics virtio-gpu
-com.qnx.qnx710.target.qavf.shared_gpu_display

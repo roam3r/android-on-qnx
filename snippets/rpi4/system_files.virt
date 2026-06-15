@@ -47,3 +47,12 @@ lib/libfdt.so=usr/lib/libfdt.so
 ############################################################################################
 #display_msg "Creating example ram disks for guests to use"
 #devb-ram ram capacity=262144 disk name=qvmdisk
+
+
+############################################################################################
+## Hypervisor vdev virtio-gpu and gfxstream
+##
+############################################################################################
+[search=../../guests/images/android-guest +followlink] /lib/dll/vdev-virtio-gpu.so=lib/dll/vdev-virtio-gpu.so
+[search=../../guests/images/android-guest +followlink] /lib/libgfxstream_backend.so.0.1.2=lib/libgfxstream_backend.so.0.1.2
+[type=link] lib/libgfxstream_backend.so.0=libgfxstream_backend.so.0.1.2
