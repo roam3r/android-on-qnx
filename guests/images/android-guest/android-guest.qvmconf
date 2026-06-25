@@ -3,7 +3,7 @@ system android-arm64-guest
 #logger fatal,internal,error,warn,info,debug slog
 cpu
 cpu
-ram 0x80000000,512m
+ram 0x80000000,2g
 load Image
 initrd load combined_ramdisk
 # use console=ttyAMA0,115200 to get kernel logs combined with pl011 vdev and set loglevel=9
