@@ -23,6 +23,7 @@ lib/libjail.so.1=lib/libjail.so.1
 [type=file uid=0 gid=0 perms=0555] bin/calib-touch=usr/bin/calib-touch
 [type=file uid=0 gid=0 perms=0555] bin/mtouch=usr/sbin/mtouch
 [type=file uid=0 gid=0 perms=0644] etc/system/config/mtouch.conf=etc/system/config/mtouch.conf
+[type=file uid=0 gid=0 perms=0644] etc/system/config/scaling-rpi4.conf=etc/system/config/scaling-rpi4.conf
 # comment out above line and enable line below for Waveshare WS170120 touch screen
 #[type=file uid=0 gid=0 perms=0644] etc/system/config/mtouch.conf=etc/system/config/mtouch_ws170120.conf
 
