@@ -56,3 +56,5 @@ lib/libfdt.so=usr/lib/libfdt.so
 [search=../../system +followlink] /lib/dll/vdev-virtio-gpu.so=lib/vdev-virtio-gpu.so
 [search=../../system +followlink] /lib/libgfxstream_backend.so.0.1.2=lib/libgfxstream_backend.so.0.1.2
 [type=link] lib/libgfxstream_backend.so.0=libgfxstream_backend.so.0.1.2
+[search=../../system +followlink] /lib/dll/vdev-virtio-input.so=lib/vdev-virtio-input.so
+
