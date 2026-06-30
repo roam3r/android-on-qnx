@@ -1,3 +1,11 @@
+> [!IMPORTANT]
+> **This repository has moved.**
+>
+> Development has continued in the new repository:
+> [https://github.com/your-org/new-repo](https://gitlab.com/roam3r/qnx/custom-target-image-builds/raspberry-pie-4b-qvm-cti)
+>
+> This repository is no longer actively maintained. Please update your bookmarks and submit new issues and pull requests to the new repository.
+> 
 # Custom Target Image Builds - Raspberry Pi 4 - QNX 8.0
 
 ## Overview
